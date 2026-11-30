@@ -22,22 +22,26 @@ This dataset provides information on renewable energy consumption for each count
 ## Installation
 
 ### Prerequisites
-- R (version X.X.X)
+- R 4.x
 - RStudio (optional but recommended)
-- Required R packages: `dplyr`, `ggplot2`, `tidyr`, `sf`, `rnaturalearth`, `rnaturalearthdata`
+- R packages: `tidyverse` (includes `dplyr`, `tidyr`, `ggplot2`, `readr`), `sf`, `rnaturalearth`, `rnaturalearthdata`
 
 ### Steps
 1. **Clone the repository:**
    ```bash
    git clone https://github.com/Kaathihan/Data-Manipulation-Using-R.git
-2. **Open the project in RStudio or your preferred R environment.:**
-3. **Install the necessary packages:**
-   ``` 
-   install.packages(c("dplyr", "ggplot2", "tidyr", "sf", "rnaturalearth", "rnaturalearthdata"))
+   cd Data-Manipulation-Using-R
    ```
-### Usage
-- Load the dataset using the provided R scripts and follow the instructions to clean and transform the data.
-- Execute the visualization scripts to generate plots and graphs.
+2. **Download the data.** Get the CSV from the [World Bank indicator page](https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS), unzip it, and put `API_EG.FEC.RNEW.ZS_DS2_en_csv_v2_*.csv` in the `data/` folder.
+3. **Install the packages:**
+   ```r
+   install.packages(c("tidyverse", "sf", "rnaturalearth", "rnaturalearthdata"))
+   ```
+4. **Knit the report.** Open `Renewable Energy Consumption across Countries.Rmd` in RStudio and click **Knit**, or run:
+   ```r
+   rmarkdown::render("Renewable Energy Consumption across Countries.Rmd")
+   ```
+   A rendered copy is already in the repo as `Data-Manipulation-Using-R.pdf`.
 
 ### Features
 - Data Cleaning: Handling missing values and data inconsistencies.
@@ -45,24 +49,20 @@ This dataset provides information on renewable energy consumption for each count
 - Data Visualization: Creating insightful plots using ggplot2 and mapping with sf.
   
 ### Data Sources
-- World Bank: "Renewable energy consumption (% of total final energy consumption)" Link
+- World Bank: [Renewable energy consumption (% of total final energy consumption)](https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS)
 
 ### Project Structure
 ```
-/Data-Manipulation-Using-R
-  /data
-  /scripts
-    data_cleaning.R
-    data_transformation.R
-    data_visualization.R
-  README.md
+Data-Manipulation-Using-R/
+├── data/                                            Put the World Bank CSV here
+├── Renewable Energy Consumption across Countries.Rmd  Cleaning, reshaping and plots
+├── Data-Manipulation-Using-R.pdf                    Rendered report
+└── README.md
 ```
-- /data: Contains raw and processed datasets.
-- /scripts: Includes R scripts for data manipulation and analysis.
-  
+
 ### Technologies Used
 - Programming Language: R
-- Packages: dplyr, ggplot2, tidyr, sf, rnaturalearth, rnaturalearthdata
+- Packages: tidyverse (dplyr, tidyr, ggplot2, readr), sf, rnaturalearth, rnaturalearthdata
 - Tools: RStudio
   
 ### Visualizations
@@ -73,11 +73,10 @@ This dataset provides information on renewable energy consumption for each count
 - Scatter Plot: Relationship between renewable energy consumption and time in Germany.
   
 ### Contributing
-Contributions are welcome! Please follow these steps:
-- Fork the repository.
-- Create a new branch: git checkout -b feature/YourFeature
-- Commit your changes: git commit -m 'Add some feature'
-- Push to the branch: git push origin feature/YourFeature
-- Open a pull request.
+Contributions are welcome:
 
-  
+1. Fork the repository.
+2. Create a branch: `git checkout -b feature/YourFeature`
+3. Commit your changes: `git commit -m "Add some feature"`
+4. Push the branch: `git push origin feature/YourFeature`
+5. Open a pull request.

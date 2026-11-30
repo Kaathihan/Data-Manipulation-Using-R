@@ -20,7 +20,7 @@ library(sf)
 library(rnaturalearth)
 library(rnaturalearthdata)
 
-data <- read_csv("/Users/user/Downloads/API_EG.FEC.RNEW.ZS_DS2_en_csv_v2_5359592.csv", skip = 4)
+data <- read_csv(Sys.glob("data/API_EG.FEC.RNEW.ZS_DS2_en_csv_v2_*.csv")[1], skip = 4)
 
 data_clean <- data %>%
   select(`Country Name`, `Country Code`, `1990`:`2019`) %>%
